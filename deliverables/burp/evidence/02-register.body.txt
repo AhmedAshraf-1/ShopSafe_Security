@@ -1,0 +1,1 @@
+{"user":{"id":5,"name":"Burp Assessment Customer","email":"burp.assessment.20261206@shopsafe.local","role":"customer","createdAt":"2026-12-06T02:16:31.528Z"},"csrf":"<redacted>"}

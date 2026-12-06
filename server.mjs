@@ -566,7 +566,13 @@ app.post('/api/ops/backups/:name/restore-test', requireAuth, requireRole('operat
 });
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'That ShopSafe endpoint was not found.' }));
-app.use((err, req, res, next) => { console.error('ShopSafe request failed:', err?.message || 'unknown error'); if (res.headersSent) return next(err); res.status(500).json({ error: 'ShopSafe could not complete that request. Please try again.' }); });
+app.use((err, req, res, next) => {
+  console.error('ShopSafe request failed:', err?.message || 'unknown error');
+  if (res.headersSent) return next(err);
+  if (err?.type === 'entity.parse.failed') return res.status(400).json({ error: 'The request body is not valid JSON.' });
+  if (err?.type === 'entity.too.large') return res.status(413).json({ error: 'The request body is too large.' });
+  res.status(500).json({ error: 'ShopSafe could not complete that request. Please try again.' });
+});
 
 const server = createServer(app);
 if (!production) {

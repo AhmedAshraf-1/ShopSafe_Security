@@ -1,5 +1,5 @@
 *   Trying 127.0.0.1:8080...
-* Established connection to 127.0.0.1 (127.0.0.1 port 8080) from 127.0.0.1 port 62899 
+* Established connection to 127.0.0.1 (127.0.0.1 port 8080) from 127.0.0.1 port 62899
 * using HTTP/1.x
 => Send header, 392 bytes (0x188)
 0000: POST http://localhost:4173/api/cart/items HTTP/1.1
@@ -13,7 +13,7 @@
 0122: X-CSRF-Token: <redacted>
 0152: Content-Type: application/json
 0172: Content-Length: 57
-0186: 
+0186:
 => Send data, 57 bytes (0x39)
 0000: {.  "productId": 1,.  "quantity": 1,.  "priceCents": 1.}.
 * upload completely sent off: 57 bytes
@@ -56,7 +56,7 @@
 <= Recv header, 23 bytes (0x17)
 0000: Keep-Alive: timeout=5
 <= Recv header, 2 bytes (0x2)
-0000: 
+0000:
 <= Recv data, 47 bytes (0x2f)
 0000: {"error":"This request origin is not allowed."}
 * Connection #0 to host 127.0.0.1:8080 left intact

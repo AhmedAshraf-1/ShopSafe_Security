@@ -1,5 +1,5 @@
 *   Trying 127.0.0.1:8080...
-* Established connection to 127.0.0.1 (127.0.0.1 port 8080) from 127.0.0.1 port 62896 
+* Established connection to 127.0.0.1 (127.0.0.1 port 8080) from 127.0.0.1 port 62896
 * using HTTP/1.x
 => Send header, 335 bytes (0x14f)
 0000: POST http://localhost:4173/api/auth/register HTTP/1.1
@@ -12,7 +12,7 @@
 00e8: X-CSRF-Token: <redacted>
 0118: Content-Type: application/json
 0138: Content-Length: 129
-014d: 
+014d:
 => Send data, 129 bytes (0x81)
 0000: {.  "name": "Burp Assessment Customer",.  "email": "burp.assessm
 0040: ent.20261206@shopsafe.local",.  "password": "<redacted>".}
@@ -75,7 +75,7 @@
 <= Recv header, 23 bytes (0x17)
 0000: Keep-Alive: timeout=5
 <= Recv header, 2 bytes (0x2)
-0000: 
+0000:
 <= Recv data, 200 bytes (0xc8)
 0000: {"user":{"id":5,"name":"Burp Assessment Customer","email":"burp.
 0040: assessment.20261206@shopsafe.local","role":"customer","createdAt

@@ -23,7 +23,8 @@ function sanitize(value) {
 
 for (const name of files) {
   const text = await readFile(path.join(source, name), 'utf8');
-  await writeFile(path.join(destination, `${name}.txt`), sanitize(text), 'utf8');
+  const normalized = `${sanitize(text).split(/\r?\n/).map((line) => line.trimEnd()).join('\n').trimEnd()}\n`;
+  await writeFile(path.join(destination, `${name}.txt`), normalized, 'utf8');
 }
 
 console.log(`Sanitized ${files.length} Burp-routed evidence files into ${destination}`);

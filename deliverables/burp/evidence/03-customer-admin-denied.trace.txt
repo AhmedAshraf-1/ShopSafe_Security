@@ -1,5 +1,5 @@
 *   Trying 127.0.0.1:8080...
-* Established connection to 127.0.0.1 (127.0.0.1 port 8080) from 127.0.0.1 port 62897 
+* Established connection to 127.0.0.1 (127.0.0.1 port 8080) from 127.0.0.1 port 62897
 * using HTTP/1.x
 => Send header, 262 bytes (0x106)
 0000: GET http://localhost:4173/api/admin/users HTTP/1.1
@@ -9,7 +9,7 @@
 0070: Proxy-Connection: Keep-Alive
 008e: Cookie: shopsafe-session=<redacted>
 00ce: iAqY; shopsafe-csrf=<redacted>
-0104: 
+0104:
 * Request completely sent off
 <= Recv header, 24 bytes (0x18)
 0000: HTTP/1.1 403 Forbidden
@@ -55,7 +55,7 @@
 <= Recv header, 23 bytes (0x17)
 0000: Keep-Alive: timeout=5
 <= Recv header, 2 bytes (0x2)
-0000: 
+0000:
 <= Recv data, 59 bytes (0x3b)
 0000: {"error":"You do not have permission to access this area."}
 * Connection #0 to host 127.0.0.1:8080 left intact

@@ -1,5 +1,5 @@
 *   Trying 127.0.0.1:8080...
-* Established connection to 127.0.0.1 (127.0.0.1 port 8080) from 127.0.0.1 port 62894 
+* Established connection to 127.0.0.1 (127.0.0.1 port 8080) from 127.0.0.1 port 62894
 * using HTTP/1.x
 => Send header, 140 bytes (0x8c)
 0000: GET http://localhost:4173/api/session HTTP/1.1
@@ -7,7 +7,7 @@
 0046: User-Agent: curl/8.22.0
 005f: Accept: */*
 006c: Proxy-Connection: Keep-Alive
-008a: 
+008a:
 * Request completely sent off
 <= Recv header, 17 bytes (0x11)
 0000: HTTP/1.1 200 OK
@@ -57,7 +57,7 @@
 <= Recv header, 23 bytes (0x17)
 0000: Keep-Alive: timeout=5
 <= Recv header, 2 bytes (0x2)
-0000: 
+0000:
 <= Recv data, 55 bytes (0x37)
 0000: {"user":null,"csrf":"<redacted>"}
 * Connection #0 to host 127.0.0.1:8080 left intact

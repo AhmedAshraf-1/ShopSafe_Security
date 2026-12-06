@@ -1,5 +1,5 @@
 *   Trying 127.0.0.1:8080...
-* Established connection to 127.0.0.1 (127.0.0.1 port 8080) from 127.0.0.1 port 62902 
+* Established connection to 127.0.0.1 (127.0.0.1 port 8080) from 127.0.0.1 port 62902
 * using HTTP/1.x
 => Send header, 255 bytes (0xff)
 0000: GET http://localhost:4173/api/cart HTTP/1.1
@@ -9,7 +9,7 @@
 0069: Proxy-Connection: Keep-Alive
 0087: Cookie: shopsafe-session=<redacted>
 00c7: iAqY; shopsafe-csrf=<redacted>
-00fd: 
+00fd:
 * Request completely sent off
 <= Recv header, 17 bytes (0x11)
 0000: HTTP/1.1 200 OK
@@ -55,7 +55,7 @@
 <= Recv header, 23 bytes (0x17)
 0000: Keep-Alive: timeout=5
 <= Recv header, 2 bytes (0x2)
-0000: 
+0000:
 <= Recv data, 371 bytes (0x173)
 0000: {"items":[{"product":{"id":1,"sku":"CAM-001","name":"Indoor secu
 0040: rity camera","category":"Home security","description":"Clear vie

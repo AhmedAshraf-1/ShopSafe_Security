@@ -1,5 +1,5 @@
 *   Trying 127.0.0.1:8080...
-* Established connection to 127.0.0.1 (127.0.0.1 port 8080) from 127.0.0.1 port 55446 
+* Established connection to 127.0.0.1 (127.0.0.1 port 8080) from 127.0.0.1 port 55446
 * using HTTP/1.x
 => Send header, 332 bytes (0x14c)
 0000: POST http://localhost:4173/api/auth/signin HTTP/1.1
@@ -12,7 +12,7 @@
 00e6: X-CSRF-Token: <redacted>
 0116: Content-Type: application/json
 0136: Content-Length: 84
-014a: 
+014a:
 => Send data, 84 bytes (0x54)
 0000: {.  "email": "rate-limit-check@shopsafe.local",.  "password": "<redacted>".}.
 * upload completely sent off: 84 bytes
@@ -65,7 +65,7 @@
 <= Recv header, 23 bytes (0x17)
 0000: Keep-Alive: timeout=5
 <= Recv header, 2 bytes (0x2)
-0000: 
+0000:
 <= Recv data, 52 bytes (0x34)
 0000: {"error":"Email or password could not be verified."}
 * Connection #0 to host 127.0.0.1:8080 left intact

@@ -1,5 +1,5 @@
 *   Trying 127.0.0.1:8080...
-* Established connection to 127.0.0.1 (127.0.0.1 port 8080) from 127.0.0.1 port 55440 
+* Established connection to 127.0.0.1 (127.0.0.1 port 8080) from 127.0.0.1 port 55440
 * using HTTP/1.x
 => Send header, 331 bytes (0x14b)
 0000: POST http://localhost:4173/api/cart/items HTTP/1.1
@@ -12,7 +12,7 @@
 00e5: X-CSRF-Token: <redacted>
 0115: Content-Type: application/json
 0135: Content-Length: 14
-0149: 
+0149:
 => Send data, 14 bytes (0xe)
 0000: {"productId":.
 * upload completely sent off: 14 bytes
@@ -53,7 +53,7 @@
 <= Recv header, 23 bytes (0x17)
 0000: Keep-Alive: timeout=5
 <= Recv header, 2 bytes (0x2)
-0000: 
+0000:
 <= Recv data, 47 bytes (0x2f)
 0000: {"error":"The request body is not valid JSON."}
 * Connection #0 to host 127.0.0.1:8080 left intact

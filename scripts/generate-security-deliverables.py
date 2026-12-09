@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 from pathlib import Path
-from textwrap import wrap
 
 from PIL import Image, ImageDraw, ImageFont
 from reportlab.lib import colors
@@ -21,149 +20,46 @@ from reportlab.platypus import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / "deliverables" / "burp" / "evidence"
 CAPTURES = ROOT / "deliverables" / "burp" / "captures"
 PDF_DIR = ROOT / "output" / "pdf"
 PDF_PATH = PDF_DIR / "ShopSafe_Vulnerability_Assessment_Report.pdf"
 
-CAPTURES.mkdir(parents=True, exist_ok=True)
 PDF_DIR.mkdir(parents=True, exist_ok=True)
 
 NAVY = "#0B1220"
-PANEL = "#121D30"
 CYAN = "#32D6C5"
 MUTED = "#A7B6C9"
 WHITE = "#F5F8FC"
-ORANGE = "#FFB45C"
-GREEN = "#6DE0A2"
-RED = "#FF7B87"
+CAPTURE_FILES = [
+    ("01_baseline_security_headers.png", "Baseline session request and defensive response headers."),
+    ("02_rbac_denied.png", "A customer session is denied access to the administrator users endpoint."),
+    ("03_csrf_and_origin.png", "Missing-CSRF-token and foreign-Origin cart writes are denied."),
+    ("04_price_authority.png", "A tampered cart price is ignored; the cart uses the catalogue price."),
+    ("05_sqli_handling.png", "SQL injection input is handled as ordinary search data."),
+    ("06_malformed_json_fixed.png", "Malformed JSON receives the fixed HTTP 400 response."),
+    ("07_signin_rate_limit.png", "The ninth failed sign-in attempt is throttled."),
+]
+captures = [CAPTURES / filename for filename, _ in CAPTURE_FILES]
+for capture in captures:
+    if not capture.is_file():
+        raise FileNotFoundError(f"Required Burp evidence summary is missing: {capture}")
 
-
-def load(name):
-    path = EVIDENCE / name
-    return path.read_text(encoding="utf-8", errors="replace") if path.exists() else "Missing evidence: " + name
-
-
-def useful_lines(text, limit=32):
-    keep = []
-    for line in text.splitlines():
-        if any(token in line for token in (
-            "GET ", "POST ", "HTTP/1.1", "Origin:", "X-CSRF-Token:",
-            "Content-Type:", "Set-Cookie:", "Strict-Transport-Security:",
-            "X-Frame-Options:", "X-Content-Type-Options:", "Cache-Control:",
-            "Send data", "Recv data", "0000:", "0040:", "0080:",
-        )):
-            keep.append(line)
-    return keep[:limit]
-
-
-def body_lines(name):
-    value = load(name).strip()
-    return ["RESPONSE BODY", *wrap(value, width=102)]
-
-
-def render_capture(filename, eyebrow, title, subtitle, sections, result, result_color=GREEN):
-    width, height = 1600, 900
-    image = Image.new("RGB", (width, height), NAVY)
-    draw = ImageDraw.Draw(image)
-    sans = ImageFont.truetype(r"C:\Windows\Fonts\segoeui.ttf", 25)
-    sans_bold = ImageFont.truetype(r"C:\Windows\Fonts\segoeuib.ttf", 44)
-    small_bold = ImageFont.truetype(r"C:\Windows\Fonts\segoeuib.ttf", 23)
-    mono = ImageFont.truetype(r"C:\Windows\Fonts\consola.ttf", 20)
-
-    draw.rounded_rectangle((45, 35, 1555, 865), radius=26, fill=PANEL, outline="#263956", width=2)
-    draw.text((85, 70), eyebrow.upper(), font=small_bold, fill=CYAN)
-    draw.text((85, 110), title, font=sans_bold, fill=WHITE)
-    draw.text((85, 175), subtitle, font=sans, fill=MUTED)
-    draw.rounded_rectangle((1260, 75, 1510, 145), radius=18, fill=result_color)
-    bbox = draw.textbbox((0, 0), result, font=small_bold)
-    draw.text((1385 - (bbox[2] - bbox[0]) / 2, 98), result, font=small_bold, fill=NAVY)
-
-    y = 235
-    for label, lines in sections:
-        draw.text((85, y), label.upper(), font=small_bold, fill=ORANGE)
-        y += 38
-        for raw in lines:
-            for line in wrap(raw, width=116, replace_whitespace=False, drop_whitespace=False) or [""]:
-                if y > 815:
-                    break
-                color = GREEN if any(x in line for x in (" 200 ", " 201 ", " 400 ", " 401 ", " 403 ", " 429 ")) else WHITE
-                draw.text((105, y), line, font=mono, fill=color)
-                y += 25
-            if y > 815:
-                break
-        y += 16
-        if y > 815:
-            break
-
-    path = CAPTURES / filename
-    image.save(path, quality=95)
-    return path
-
-
-captures = []
-captures.append(render_capture(
-    "01_baseline_security_headers.png",
-    "Burp Proxy evidence 01",
-    "Baseline and defensive headers",
-    "GET /api/session routed through 127.0.0.1:8080",
-    [("Sanitized HTTP transcript", useful_lines(load("01-session.trace.txt"), 24))],
-    "PASS",
-))
-captures.append(render_capture(
-    "02_rbac_denied.png",
-    "Burp Proxy evidence 02",
-    "Customer blocked from administrator API",
-    "Server-side role enforcement returned HTTP 403",
-    [("Request and response", useful_lines(load("03-customer-admin-denied.trace.txt"), 20)),
-     ("Response", body_lines("03-customer-admin-denied.body.txt"))],
-    "403 BLOCKED",
-))
-captures.append(render_capture(
-    "03_csrf_and_origin.png",
-    "Burp Proxy evidence 03",
-    "CSRF token and exact-Origin enforcement",
-    "Two independent write-request defenses rejected modified traffic",
-    [("Missing CSRF token", useful_lines(load("04-csrf-missing.trace.txt"), 14) + body_lines("04-csrf-missing.body.txt")),
-     ("Foreign Origin", useful_lines(load("05-foreign-origin.trace.txt"), 14) + body_lines("05-foreign-origin.body.txt"))],
-    "2 x 403",
-))
-captures.append(render_capture(
-    "04_price_authority.png",
-    "Burp Proxy evidence 04",
-    "Browser price tampering did not change the cart",
-    "Request supplied priceCents: 1; server returned authoritative priceCents: 4900",
-    [("Tampered add request", useful_lines(load("06-price-tamper-add.trace.txt"), 18)),
-     ("Authoritative cart", body_lines("07-cart-authoritative.body.txt"))],
-    "PASS",
-))
-captures.append(render_capture(
-    "05_sqli_handling.png",
-    "Burp Proxy evidence 05",
-    "SQL injection payload treated as search data",
-    "GET /api/products?q=' OR 1=1 -- returned HTTP 200 without bypass or SQL error",
-    [("Request and response", useful_lines(load("08-sqli-search.trace.txt"), 24)),
-     ("Response", body_lines("08-sqli-search.body.txt"))],
-    "NO BYPASS",
-))
-captures.append(render_capture(
-    "06_malformed_json_fixed.png",
-    "Burp Proxy evidence 06",
-    "Malformed JSON now returns a controlled client error",
-    "Previously HTTP 500; remediated and regression-tested as HTTP 400",
-    [("Retest transcript", useful_lines(load("10-malformed-json-fixed.trace.txt"), 24)),
-     ("Response", body_lines("10-malformed-json-fixed.body.txt"))],
-    "FIXED 400",
-))
-captures.append(render_capture(
-    "07_signin_rate_limit.png",
-    "Burp Proxy evidence 07",
-    "Repeated failed sign-ins are throttled",
-    "Attempts 1-8 returned 401; attempt 9 returned HTTP 429",
-    [("Ninth request", useful_lines(load("11-rate-limit-09.trace.txt"), 24)),
-     ("Response", body_lines("11-rate-limit-09.body.txt"))],
-    "429 THROTTLED",
-))
+for capture in captures:
+    with Image.open(capture) as image:
+        image = image.convert("RGB")
+        draw = ImageDraw.Draw(image)
+        label_font = ImageFont.truetype(r"C:\Windows\Fonts\segoeuib.ttf", 23)
+        draw.rectangle((75, 62, 670, 106), fill="#121D30")
+        draw.text((85, 70), f"BURP TRACE SUMMARY {capture.name[:2]}", font=label_font, fill="#32D6C5")
+        draw.rectangle((0, 865, image.width, image.height), fill="#0B1220")
+        font = ImageFont.truetype(r"C:\Windows\Fonts\segoeui.ttf", 14)
+        draw.text(
+            (48, 875),
+            "Rendered summary of sanitized Burp HTTP trace; not a direct Burp UI screenshot.",
+            font=font,
+            fill="#A7B6C9",
+        )
+        image.save(capture, format="PNG")
 
 
 styles = getSampleStyleSheet()
@@ -209,7 +105,7 @@ def cover_page(canvas, doc):
     canvas.restoreState()
 
 
-doc = BaseDocTemplate(str(PDF_PATH), pagesize=A4, rightMargin=18 * mm, leftMargin=18 * mm, topMargin=19 * mm, bottomMargin=18 * mm, title="ShopSafe Vulnerability Assessment Report", author="Ahmed Ashraf Awad")
+doc = BaseDocTemplate(str(PDF_PATH), pagesize=A4, rightMargin=18 * mm, leftMargin=18 * mm, topMargin=19 * mm, bottomMargin=18 * mm, title="ShopSafe Vulnerability Assessment Report", author="ShopSafe Security Assessment")
 normal_frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="normal")
 cover_frame = Frame(18 * mm, 28 * mm, 174 * mm, 205 * mm, id="cover")
 doc.addPageTemplates([
@@ -225,7 +121,6 @@ story = [
     Paragraph("A security-focused ecommerce demonstration with server-authoritative controls, no real payments, and no card collection.", styles["CoverSub"]),
     Spacer(1, 34 * mm),
     Table([
-        [Paragraph("STUDENT", styles["Smallx"]), Paragraph("Ahmed Ashraf Awad", styles["CoverSub"])],
         [Paragraph("PRIMARY TOOL", styles["Smallx"]), Paragraph("Burp Suite Community Edition 2026.3.3", styles["CoverSub"])],
         [Paragraph("AUTHORIZED TARGET", styles["Smallx"]), Paragraph("http://localhost:4173", styles["CoverSub"])],
         [Paragraph("DATE", styles["Smallx"]), Paragraph("6 December 2026", styles["CoverSub"])],
@@ -318,18 +213,14 @@ story.append(Table(verification, colWidths=[65 * mm, 105 * mm], repeatRows=1, st
     ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
 ])))
 
-for index, capture in enumerate(captures, start=1):
-    story += [PageBreak(), Paragraph(f"Evidence {index:02d}", styles["H1x"]), RLImage(str(capture), width=174 * mm, height=97.9 * mm)]
-    captions = [
-        "The baseline request confirms that traffic traversed the Burp listener and records the local response headers.",
-        "A customer session received HTTP 403 from the administrator endpoint. The browser cannot grant itself a role.",
-        "Both the missing token and foreign Origin variants were denied before a cart mutation occurred.",
-        "The modified request supplied one cent, but the authoritative cart used the catalogue price of 4,900 cents.",
-        "The injection string reached the search endpoint as data and produced no SQL error or authentication bypass.",
-        "The retest confirms the implemented fix: malformed JSON is a client error, not an internal server error.",
-        "The ninth failed sign-in was throttled with HTTP 429, demonstrating both IP and account-level abuse resistance.",
+for index, (capture, caption) in enumerate(CAPTURE_FILES, start=1):
+    story += [
+        PageBreak(),
+        Paragraph(f"Burp trace summary {index:02d}", styles["H1x"]),
+        RLImage(str(CAPTURES / capture), width=170 * mm, height=220 * mm, kind="proportional"),
+        Spacer(1, 5 * mm),
+        Paragraph(caption + " This image is a rendered summary from sanitized request/response traces, not a direct Burp interface screenshot.", styles["Bodyx"]),
     ]
-    story += [Spacer(1, 5 * mm), Paragraph(captions[index - 1], styles["Bodyx"])]
 
 story += [
     PageBreak(),

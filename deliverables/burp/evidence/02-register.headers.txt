@@ -1,0 +1,25 @@
+HTTP/1.1 201 Created
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Origin-Agent-Cluster: ?1
+Referrer-Policy: no-referrer
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+X-DNS-Prefetch-Control: off
+X-Download-Options: noopen
+X-Frame-Options: SAMEORIGIN
+X-Permitted-Cross-Domain-Policies: none
+X-XSS-Protection: 0
+Cache-Control: no-store
+RateLimit: "60-in-1min"; r=58; t=60
+RateLimit: "10-in-1hr"; r=9; t=3600
+RateLimit-Policy: "60-in-1min"; q=60; w=60; pk=:MTJjYTE3YjQ5YWYy:
+RateLimit-Policy: "10-in-1hr"; q=10; w=3600; pk=:MTJjYTE3YjQ5YWYy:
+Set-Cookie: shopsafe-session=<redacted>; HttpOnly; Path=/; SameSite=Strict; Max-Age=28800
+Set-Cookie: shopsafe-csrf=<redacted>; Path=/; SameSite=Strict; Max-Age=28800
+Content-Type: application/json; charset=utf-8
+Content-Length: 200
+ETag: W/"c8-yl1Qcbqgo/ccwzhBXU2atO+zU5k"
+Date: Sun, 06 Dec 2026 02:16:31 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5

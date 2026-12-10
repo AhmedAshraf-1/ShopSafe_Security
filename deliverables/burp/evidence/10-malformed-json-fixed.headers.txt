@@ -1,0 +1,18 @@
+HTTP/1.1 400 Bad Request
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Origin-Agent-Cluster: ?1
+Referrer-Policy: no-referrer
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+X-DNS-Prefetch-Control: off
+X-Download-Options: noopen
+X-Frame-Options: SAMEORIGIN
+X-Permitted-Cross-Domain-Policies: none
+X-XSS-Protection: 0
+Content-Type: application/json; charset=utf-8
+Content-Length: 47
+ETag: W/"2f-p6oHhvZLzyldU+eX3+mukCaiEfw"
+Date: Sun, 06 Dec 2026 02:19:29 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5

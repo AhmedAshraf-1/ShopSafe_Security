@@ -1,0 +1,1 @@
+{"items":[{"product":{"id":1,"sku":"CAM-001","name":"Indoor security camera","category":"Home security","description":"Clear view, simple setup","priceCents":4900,"stock":20,"active":true,"art":"camera","updatedAt":"2026-10-20T23:18:06.610Z"},"quantity":1,"previousPriceCents":4900,"priceChanged":false,"unavailable":false}],"needsReview":false,"subtotal":4900,"count":1}

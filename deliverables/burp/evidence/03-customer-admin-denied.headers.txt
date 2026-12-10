@@ -1,0 +1,21 @@
+HTTP/1.1 403 Forbidden
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Origin-Agent-Cluster: ?1
+Referrer-Policy: no-referrer
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+X-DNS-Prefetch-Control: off
+X-Download-Options: noopen
+X-Frame-Options: SAMEORIGIN
+X-Permitted-Cross-Domain-Policies: none
+X-XSS-Protection: 0
+Cache-Control: no-store
+RateLimit: "60-in-1min"; r=57; t=60
+RateLimit-Policy: "60-in-1min"; q=60; w=60; pk=:MTJjYTE3YjQ5YWYy:
+Content-Type: application/json; charset=utf-8
+Content-Length: 59
+ETag: W/"3b-wDd+de2GWCsvBO718NSnQ3Xxe0g"
+Date: Sun, 06 Dec 2026 02:16:31 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5

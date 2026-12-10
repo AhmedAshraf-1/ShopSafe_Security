@@ -1,0 +1,60 @@
+*   Trying 127.0.0.1:8080...
+* Established connection to 127.0.0.1 (127.0.0.1 port 8080) from 127.0.0.1 port 62903
+* using HTTP/1.x
+=> Send header, 162 bytes (0xa2)
+0000: GET http://localhost:4173/api/products?q=%27%20OR%201%3D1-- HTTP
+0040: /1.1
+0046: Host: localhost:4173
+005c: User-Agent: curl/8.22.0
+0075: Accept: */*
+0082: Proxy-Connection: Keep-Alive
+00a0:
+* Request completely sent off
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 41 bytes (0x29)
+0000: Cross-Origin-Opener-Policy: same-origin
+<= Recv header, 43 bytes (0x2b)
+0000: Cross-Origin-Resource-Policy: same-origin
+<= Recv header, 26 bytes (0x1a)
+0000: Origin-Agent-Cluster: ?1
+<= Recv header, 30 bytes (0x1e)
+0000: Referrer-Policy: no-referrer
+<= Recv header, 64 bytes (0x40)
+0000: Strict-Transport-Security: max-age=31536000; includeSubDomains
+<= Recv header, 33 bytes (0x21)
+0000: X-Content-Type-Options: nosniff
+<= Recv header, 29 bytes (0x1d)
+0000: X-DNS-Prefetch-Control: off
+<= Recv header, 28 bytes (0x1c)
+0000: X-Download-Options: noopen
+<= Recv header, 29 bytes (0x1d)
+0000: X-Frame-Options: SAMEORIGIN
+<= Recv header, 41 bytes (0x29)
+0000: X-Permitted-Cross-Domain-Policies: none
+<= Recv header, 21 bytes (0x15)
+0000: X-XSS-Protection: 0
+<= Recv header, 25 bytes (0x19)
+0000: Cache-Control: no-store
+<= Recv header, 37 bytes (0x25)
+0000: RateLimit: "60-in-1min"; r=54; t=60
+<= Recv header, 67 bytes (0x43)
+0000: RateLimit-Policy: "60-in-1min"; q=60; w=60; pk=:MTJjYTE3YjQ5YWYy
+0040: :
+<= Recv header, 47 bytes (0x2f)
+0000: Content-Type: application/json; charset=utf-8
+<= Recv header, 20 bytes (0x14)
+0000: Content-Length: 15
+<= Recv header, 41 bytes (0x29)
+0000: ETag: W/"f-vfnIa/Ee2X4JU4AloATP5DE2Q+4"
+<= Recv header, 37 bytes (0x25)
+0000: Date: Sun, 06 Dec 2026 02:16:31 GMT
+<= Recv header, 24 bytes (0x18)
+0000: Connection: keep-alive
+<= Recv header, 23 bytes (0x17)
+0000: Keep-Alive: timeout=5
+<= Recv header, 2 bytes (0x2)
+0000:
+<= Recv data, 15 bytes (0xf)
+0000: {"products":[]}
+* Connection #0 to host 127.0.0.1:8080 left intact

@@ -203,6 +203,18 @@ test('SQL injection, stored XSS, foreign Origin, forged callback and logout atta
   assert.equal(result.response.status, 403, 'foreign-origin writes are rejected');
   assert.equal((await attacker.request('/api/cart')).data.count, 0, 'rejected write creates no cart state');
 
+  const malformed = await fetch(`${origin}/api/cart/items`, {
+    method: 'POST',
+    headers: {
+      cookie: [...attacker.cookies].map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join('; '),
+      'content-type': 'application/json',
+      'x-csrf-token': attacker.csrf,
+    },
+    body: '{"productId":',
+  });
+  assert.equal(malformed.status, 400, 'malformed JSON is a client error rather than a server failure');
+  assert.deepEqual(await malformed.json(), { error: 'The request body is not valid JSON.' });
+
   result = await attacker.request('/api/cart/items', { method: 'POST', body: { productId: 2, quantity: 1 } });
   assert.equal(result.response.status, 200);
   const checkout = await attacker.request('/api/checkout', {

@@ -521,6 +521,10 @@ app.get('/api/ops/alerts', requireAuth, requireRole('operator','admin'), (req, r
   if (expiredOrders) alerts.push({ level: 'warning', title: 'Orders expired before payment', detail: `${expiredOrders} in the past 24 hours` });
   res.json({ alerts, checkedAt: now() });
 });
+app.get('/api/ops/events', requireAuth, requireRole('operator','admin'), (req, res) => {
+  const events = db.prepare('SELECT id,actor_email AS actorEmail,action,target,outcome,created_at AS createdAt FROM audit_events ORDER BY id DESC LIMIT 100').all();
+  res.json({ events });
+});
 app.get('/api/ops/backups', requireAuth, requireRole('operator','admin'), async (req, res, next) => {
   try { const names = (await readdir(backupDir)).filter((name) => /^shopsafe-\d{14}-[0-9a-f]{6}\.ssbak$/.test(name)).sort().reverse().slice(0, 30); const backups = await Promise.all(names.map(async (name) => ({ name, bytes: (await stat(path.join(backupDir, name))).size }))); res.json({ backups }); }
   catch (error) { next(error); }
@@ -562,7 +566,13 @@ app.post('/api/ops/backups/:name/restore-test', requireAuth, requireRole('operat
 });
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'That ShopSafe endpoint was not found.' }));
-app.use((err, req, res, next) => { console.error('ShopSafe request failed:', err?.message || 'unknown error'); if (res.headersSent) return next(err); res.status(500).json({ error: 'ShopSafe could not complete that request. Please try again.' }); });
+app.use((err, req, res, next) => {
+  console.error('ShopSafe request failed:', err?.message || 'unknown error');
+  if (res.headersSent) return next(err);
+  if (err?.type === 'entity.parse.failed') return res.status(400).json({ error: 'The request body is not valid JSON.' });
+  if (err?.type === 'entity.too.large') return res.status(413).json({ error: 'The request body is too large.' });
+  res.status(500).json({ error: 'ShopSafe could not complete that request. Please try again.' });
+});
 
 const server = createServer(app);
 if (!production) {
